@@ -1,0 +1,1628 @@
+{
+ "tool": "models/hunyuan4/analysis/float_compare_lint.py",
+ "args": "--quiet --json（默认 --depth 8，只查 EQ/NE）",
+ "scope": "janus 运行目录与自动回归工作目录里存档的全部训练步优化后 HLO（hlo/train_step.after_optimizations.txt 与 xla/*jit_train_step*.after_optimizations.txt）",
+ "date": "2026-11-27",
+ "n_modules": 161,
+ "by_model": {
+  "hunyuan4-mini": 104,
+  "hunyuan3-4l": 57
+ },
+ "n_error": 0,
+ "n_warn": 0,
+ "n_modules_without_float_eq_sites": 7,
+ "runs": [
+  {
+   "run": "auto-t1-5d1b0e95",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "963683785",
+   "sites": 0,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "auto-t1-5d1b0e95",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 0,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "auto-t1b-5d1b0e95",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "963683785",
+   "sites": 0,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "auto-t1b-5d1b0e95",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 0,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "reg-t0-fa-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 0,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "reg-t1-fa-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 0,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "reg-t1-fa-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 0,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "s19-combo-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-combo-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-combo-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-combo-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-combo-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-combo-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd1k-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd1k-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd1k-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd1k-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd1k-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd1k-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd256-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd256-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd256-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd256-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd256-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-sabwd256-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-t0-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-t0-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-t0-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-t0-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem40-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem40-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem40-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem40-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem40-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem40-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem48-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem48-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem48-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem48-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem48-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem48-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem56-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem56-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem56-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem56-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem56-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem56-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem64-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem64-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem64-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem64-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem64-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "s19-vmem64-t1",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "sync0119-t1-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "sync0119-t1-a",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "sync0119-t1-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": "1023598134",
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "sync0119-t1-b",
+   "model": "hunyuan3-4l",
+   "libtpu_cl": null,
+   "sites": 2,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz46-g",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz46-g",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz46-r",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz46-r",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz52-d",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz52-d",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz52-g",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz52-g",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz52-r",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "fz52-r",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "hcd-c15-br",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-c15-br",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-c15-off",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-c15-off",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-c15-rp",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-c15-rp",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-g-rp",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "hcd-g-rp",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "hcd-h2-off-r1",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-h2-off-r1",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-h2-rp-r1",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-h2-rp-r1",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-v17-off",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-v17-off",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "hcd-v17-rp",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts-e-rmsfd",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-e-rmsfd",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-e-rmsfdb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-e-rmsfdb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 29,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-g52-a",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-g52-a",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-g52-b",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-g52-b",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-g52-c",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-g52-c",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts-h-v7-dp8-ga1",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts-h-v7-dp8-ga1",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts-ms2-dp2-r2",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "963683785",
+   "sites": 33,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 3
+  },
+  {
+   "run": "ts-ms2-dp2-r2",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 33,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 3
+  },
+  {
+   "run": "ts52-c-crsbf16",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-c-crsbf16",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-c-noacf",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-c-noacf",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-c-noexcess",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-c-noexcess",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-c-nosrb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts52-c-nosrb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts52-cp2b",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 39,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 16
+  },
+  {
+   "run": "ts52-cp2b",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 39,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 16
+  },
+  {
+   "run": "ts52-d-dotattn-r2",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 39,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 16
+  },
+  {
+   "run": "ts52-d-dotattn-r2",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 39,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 16
+  },
+  {
+   "run": "ts52-dp8",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-dp8",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-ihcr",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-ihcr",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-ihcr-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-ihcr-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r-b",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r-b",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r-fs",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r-fs",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r-fsb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rms2r-fsb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rmsfd",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rmsfd",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rmsfdb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-e-rmsfdb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ebc-dp8",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ebc-dp8",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ebc-dp8-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ebc-dp8-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ep-base",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ep-base",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ep4",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ep4",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ep8-r2",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-ep8-r2",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-esd-dp8",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-esd-dp8",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-esd-dp8-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-esd-dp8-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-esd-g",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-esd-g",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-fx-dp8-embf32",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-fx-dp8-embf32",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-fx-dp8-embf32-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-fx-dp8-embf32-1k",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-g-snap",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-g-snap",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-g-snapb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-g-snapb",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 23,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 2
+  },
+  {
+   "run": "ts52-h-v7-dp8-ga1-r1",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts52-h-v7-rms2r",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts52-h-v7-rms2r",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts52-h-v7b-r1",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts52-h-v7b-r1",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 14,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 0
+  },
+  {
+   "run": "ts52-n2-cp2f32w",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 31,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 9
+  },
+  {
+   "run": "ts52-n2-cp2f32w",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 31,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 9
+  },
+  {
+   "run": "ts52-n2-dotf32w",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": "1014260217",
+   "sites": 31,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 9
+  },
+  {
+   "run": "ts52-n2-dotf32w",
+   "model": "hunyuan4-mini",
+   "libtpu_cl": null,
+   "sites": 31,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "bwd_float_eq_sites_with_neg_inf_select": 9
+  }
+ ],
+ "n_modules_with_router_like_bwd_eq": 132,
+ "notes": "bwd_float_eq_sites_with_neg_inf_select：反向（op_name 带 transpose(jvp)）融合体里两边都是浮点的 EQ/NE，且该融合体里有 -inf 常量，即形如路由 max(where(onehot, s, -inf)) 的反向；启发式计数，只用来说明这些程序里确实有这类掩码。公开版去掉了另一项内部实践的 4 份程序（都是 0 ERROR、0 WARN）。libtpu_cl 为空表示文件名里没有构建号。"
+}

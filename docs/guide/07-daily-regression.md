@@ -54,6 +54,8 @@ TPU 编译期排定累加顺序，同一程序、同一输入重跑逐位相同�
 
 这条是实测出来的，不是定理：混元 3 在 v5p-8、v7x-4 单切片上、一个 libtpu 构建下验过；混元 4 在 v5p 上 libtpu 0.0.46、0.0.52 各自验过，另有 16 卡配置、上下文并行、v7x 上各重跑一次逐位相同（[TPU 自比](../../models/hunyuan4/alignments/04-tpu-self/README.md)「完全没影响：逐位相同」）。换新平台、新规模（多切片）、新版本，先重测一次。
 
+这条的例外是自写内核里的异步竞争：混元 4 的 DSA SparseCore 散射只等读、不等写，同一份程序复跑的分叉率约 4.0e-4 / 运行步（约每 2500 运行步一次）（[案例 19](../../models/hunyuan4/cases/19-dsa-sc-scatter-add-dma-race.md)）。所以同一份程序复跑不逐位时，不要当噪声放过，照[第 6 章「同一份程序复跑不逐位：挖到底」](06-debugging.md#同一份程序复跑不逐位挖到底)查。
+
 ### 标准和参数在哪
 
 - 通用标准（验收清单 R01–R28、PR 声明、标定、LKG 换代、二分）：[`reference/regression.md`](../reference/regression.md)

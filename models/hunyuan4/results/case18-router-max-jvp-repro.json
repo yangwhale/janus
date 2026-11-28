@@ -1,0 +1,68 @@
+{
+ "jax": "0.11.0",
+ "backend": "cpu",
+ "part1_semantics": {
+  "grad_max_tie": [
+   0.0,
+   0.5,
+   0.5
+  ],
+  "grad_max_one_ulp_below": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bwd_jaxpr_max_where": {
+   "float_eq_or_ne": 1,
+   "int_eq_or_ne": 1,
+   "has_scatter_add": false
+  },
+  "bwd_jaxpr_take_along": {
+   "float_eq_or_ne": 0,
+   "int_eq_or_ne": 0,
+   "has_scatter_add": true
+  },
+  "bwd_jaxpr_dense_vjp": {
+   "float_eq_or_ne": 0,
+   "int_eq_or_ne": 1,
+   "has_scatter_add": false
+  }
+ },
+ "part2_drop": {
+  "shape_tokens_experts_k": [
+   4096,
+   256,
+   8
+  ],
+  "slots_total": 32768,
+  "slots_perturbed": 1517,
+  "max_perturbation_ulp": 1,
+  "tpu_layout_vs_jax_grad_bitwise": true,
+  "count_original_mask_clone": {
+   "perturbed_slots_grad_zero": 1517,
+   "perturbed_slots_grad_was_nonzero": 1517,
+   "other_entries_bitwise_unchanged": true,
+   "any_nan": false
+  },
+  "count_and_mask_both_clone": {
+   "perturbed_slots_grad_zero": 1517,
+   "any_nan_or_inf": false,
+   "other_entries_bitwise_unchanged": true
+  }
+ },
+ "part3_dense_vjp": {
+  "forward_dense_vs_max_where_bitwise": true,
+  "grad_dense_vs_max_where_bitwise_unperturbed": true,
+  "grad_dense_vs_take_along_bitwise": true,
+  "grad_dense_scores_vs_clone_bitwise": true
+ },
+ "part4_gate": {
+  "slots_dropped_fraction": 0.051300048828125,
+  "dw_ok_vs_end_to_end_grad_max_rel": 2.3520263425780286e-07,
+  "dw_bad_projection_coef_on_dw_ok": 0.9522973299026489,
+  "dw_bad_residual_rel": 0.21556773781776428,
+  "dw_rel_l2_diff": 0.22078268229961395,
+  "total_grad_norm_rel_diff": 0.023608868941664696
+ },
+ "ok": true
+}

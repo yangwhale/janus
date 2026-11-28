@@ -10,6 +10,7 @@
 
 ### Added
 
+- 混元 4 iHC Pallas kernel 在 hy4-preview 宽度 d=6144 下的数值门 `models/hunyuan4/analysis/ihc_d6144_numerics.py`（CPU、0 张卡）：maxtext 单测的绝对阈值在 d=256 登记，d=6144 时 XLA float32 参照路径自己也超出（post 门、层输入、dx 三项）；按 XLA float32 路径重标定（kernel 不比 XLA 差，post 门上限按归约长度放大 24 倍到 2.4e-5，bf16 ulp 上限 3），三个种子 18 项全过（`04-tpu-self/results/ihc-d6144-recal.json`）
 - 混元 3 `hy3-4layers.yml` 换回 a238883b 那一版（#251 只改了注释里一个路径，文件 sha256 变了，照仓库跑 R02 必 fail），LKG 与噪声标定不动
 
 - `loss_series` 新参数 `judge: first_step`（只判首步差 `d0`，尺子取噪声对的首步差）与 `noise_from: golden`（尺子换成 golden 两两，比较对象不变）；`config_diff` 新参数 `one_side: report`（只在一边出现的子键只报）。默认值不改行为，已提交结果不受影响

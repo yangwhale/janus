@@ -14,6 +14,8 @@
 # 2026-11-19 升级依赖换代：MaxText 上的一处修改（同步上游 main，jax 0.12.1 / libtpu 0.0.53.1 / tokamax 0.0.17 等），T1 新 LKG sync0119-t1-a 追加在末尾，
 # 2026-11-19 07:01 经项目负责人批准。旧 TPU 执行噪声参照随依赖变化作废，新依赖下重标另记（README 第五节、results/README.md）；T0 新 LKG 随重标的 T0 基线双跑另行登记。
 # 2026-11-19 新依赖下重标后的目录换代（数值不变）：runs.noise 换成新参照对，sync0119-t1-a 在新目录下重新登记（末条）。T0 新 LKG s19-t0-a（升级依赖）2026-11-19 经项目负责人批准，追加在末尾。
+# 2026-11-28 指针前移（数值不变）：MaxText 上的一处修改（router_topk_matmul_vjp 默认打开，声明「会改数值 · 数学级」）合并提交 5e7de8a0b 上
+# 补跑 T1 / T0，数值行对 sync0119-t1-a / s19-t0-a 全部逐位；R05 只差声明改的配置字段 router_topk_matmul_vjp（按声明除外）。T1 r163-t1-a、T0 r163-t0-a 追加在末尾。
 schema: 1
 approver: 项目负责人
 entries:
@@ -615,3 +617,73 @@ entries:
   approval_note: 2026-11-19 项目负责人批准登记（升级依赖换代，依据上面对 reg-t0-fa-a 的判定读数）
   location: gs://<POC 桶>/janus/hunyuan3-4l/regression/v5p/T0/20261119/runs/s19-t0-a/
   results: models/hunyuan3/regression/results/s19-t0-a/
+- key:
+    platform: v5p
+    tier: T1
+    variant: main
+  run: r163-t1-a
+  pair: r163-t1-b
+  date: '2026-11-28'
+  code:
+    maxtext: 5e7de8a0bbdcc43b87317159b316a02a4c6dba2e
+    janus: e930102af3d2c55813af313384d76243b2233036
+  image: <自建镜像，按上游 main 的依赖 Dockerfile>@sha256:bbd58277c1a17af89e3ceadbb794c0f5c2e59505c2c619e4fef5a0b6b536e52b
+  versions:
+    jax: 0.12.1
+    jaxlib: 0.12.1
+    libtpu: 0.0.53.1（TFRT TPU v5，Built on Nov 17 2026 04:24:36）
+    flax: 0.12.12
+    optax: 0.2.9
+    orbax_checkpoint: 0.12.11
+  config:
+    overrides:
+    - mtp_num_layers=0
+    - per_device_batch_size=2
+    - gradient_accumulation_steps=1
+    yml_sha256: a238883b7f914d5c99f313d2d5ef68fa472164ef81e95d48d1046cb7e593ee6b
+  tier_config_sha256: 2f9c5908788edcac4b436c7ef8535afca17cd8f0cf02f8b03ad0ede0aa4c48b6
+  catalog_sha256:
+    regression-t1.yaml: 96e192b88054133017da3db16d6758324086d4bfdc39cfa00056aaddf4021ff3
+    regression-common.yaml: b1981b9504a4e3aed4644355cd4608f0accf3981914ae32abd5cea147fe5edd0
+  catalog_content_sha256:
+    regression-t1.yaml: 8b3eeed25a02d72a11382f8cd626483424451421ac635bf6dd057496a5394208
+    regression-common.yaml: 1361bdd49cf9307e404eb410a95ca279633f454011a1faf9df9483500321d019
+  reason: 指针前移（数值不变）：MaxText 修改的合并提交 5e7de8a0b（router_topk_matmul_vjp 默认打开，声明「会改数值 · 数学级」，范围 R08、R09、R10、R12、R13、R15、R16）。对 sync0119-t1-a（results/r163-t1-a/，按声明加判 R05）数值行全部逐位，R05 只差声明改的配置字段 router_topk_matmul_vjp，R21 指纹变（只报）；同一提交双跑 r163-t1-b → r163-t1-a 全部逐位（results/r163-t1/）。父提交 d4441eae4 的对照臂 r163-t1-ctl 对 sync0119-t1-a 全部逐位（results/r163-t1-ctl/）
+  approved_by: 逐位，无需批准
+  location: gs://<POC 桶>/janus/hunyuan3-4l/regression/v5p/T1/20261128/runs/r163-t1-a/
+  results: models/hunyuan3/regression/results/r163-t1/
+- key:
+    platform: v5p
+    tier: T0
+    variant: main
+  run: r163-t0-a
+  pair: r163-t0-b
+  date: '2026-11-28'
+  code:
+    maxtext: 5e7de8a0bbdcc43b87317159b316a02a4c6dba2e
+    janus: e930102af3d2c55813af313384d76243b2233036
+  image: <自建镜像，按上游 main 的依赖 Dockerfile>@sha256:bbd58277c1a17af89e3ceadbb794c0f5c2e59505c2c619e4fef5a0b6b536e52b
+  versions:
+    jax: 0.12.1
+    jaxlib: 0.12.1
+    libtpu: 0.0.53.1（TFRT TPU v5，Built on Nov 17 2026 04:24:36）
+    flax: 0.12.12
+    optax: 0.2.9
+    orbax_checkpoint: 0.12.11
+  config:
+    overrides:
+    - mtp_num_layers=0
+    - per_device_batch_size=2
+    - gradient_accumulation_steps=1
+    yml_sha256: a238883b7f914d5c99f313d2d5ef68fa472164ef81e95d48d1046cb7e593ee6b
+  tier_config_sha256: d95fa250a233d61e1c4b8807fd4a8cece80412e43fd91a73ad974e42d02803cd
+  catalog_sha256:
+    regression-t0.yaml: 5268518d9968a438841b3d983f335e808481756c9565681d17dacca5885ed102
+    regression-common.yaml: b1981b9504a4e3aed4644355cd4608f0accf3981914ae32abd5cea147fe5edd0
+  catalog_content_sha256:
+    regression-t0.yaml: fe3f694cee70e06cbb1b79287689af81306bb96636b8cdb433177afbcbba7826
+    regression-common.yaml: 1361bdd49cf9307e404eb410a95ca279633f454011a1faf9df9483500321d019
+  reason: 指针前移（数值不变）：MaxText 修改的合并提交 5e7de8a0b（router_topk_matmul_vjp 默认打开，声明「会改数值 · 数学级」，范围 R08、R09、R10、R12、R13、R15、R16）。对 s19-t0-a（results/r163-t0-a/，按声明加判 R05）数值行全部逐位，R05 只差声明改的配置字段 router_topk_matmul_vjp，R21 指纹变（只报）；同一提交双跑 r163-t0-b → r163-t0-a 全部逐位（results/r163-t0/）。环境由 T1 档的对照臂核过（父提交 d4441eae4 的 r163-t1-ctl 对 sync0119-t1-a 全部逐位）
+  approved_by: 逐位，无需批准
+  location: gs://<POC 桶>/janus/hunyuan3-4l/regression/v5p/T0/20261128/runs/r163-t0-a/
+  results: models/hunyuan3/regression/results/r163-t0/

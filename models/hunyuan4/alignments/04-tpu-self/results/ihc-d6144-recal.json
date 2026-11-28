@@ -1,0 +1,176 @@
+{
+ "jax": "0.11.1",
+ "shape": {
+  "b": 1,
+  "s": 256,
+  "k": 4,
+  "d": 6144,
+  "block": 128,
+  "bwd_block": 128
+ },
+ "rows": [
+  {
+   "seed": 11,
+   "item": "post",
+   "verdict": "pass",
+   "legacy_d256_verdict": "fail",
+   "kernel": 4.691443388438188e-06,
+   "xla_f32": 9.569500830752808e-06,
+   "gate": "≤ XLA float32 且 < 2.4e-05"
+  },
+  {
+   "seed": 11,
+   "item": "layer_input",
+   "verdict": "pass",
+   "legacy_d256_verdict": "fail",
+   "kernel": 2.1668297330079644,
+   "xla_f32": 3.8928399449943845,
+   "gate": "≤ XLA float32（舍成 bf16）同单位且 < 3 个 bf16 ulp"
+  },
+  {
+   "seed": 11,
+   "item": "dx",
+   "verdict": "pass",
+   "legacy_d256_verdict": "fail",
+   "kernel": 1.8663044283554946,
+   "xla_f32": 1117.9249292818504,
+   "gate": "< 3 个 bf16 ulp，dtype bf16"
+  },
+  {
+   "seed": 11,
+   "item": "dalpha",
+   "verdict": "pass",
+   "legacy_d256_verdict": "pass",
+   "kernel": 3.696707897675471e-06,
+   "xla_f32": 5.436377915022355e-06,
+   "gate": "相对误差 < 1e-05 且 ≤ 2×XLA + 1e-6（单测原阈值）"
+  },
+  {
+   "seed": 11,
+   "item": "dscale",
+   "verdict": "pass",
+   "legacy_d256_verdict": "pass",
+   "kernel": 1.5560538594624351e-06,
+   "xla_f32": 2.977788292183021e-06,
+   "gate": "相对误差 < 1e-05 且 ≤ 2×XLA + 1e-6（单测原阈值）"
+  },
+  {
+   "seed": 11,
+   "item": "dbeta",
+   "verdict": "pass",
+   "legacy_d256_verdict": "pass",
+   "kernel": 1.2893346821317807e-06,
+   "xla_f32": 2.4420140168152617e-06,
+   "gate": "相对误差 < 1e-05 且 ≤ 2×XLA + 1e-6（单测原阈值）"
+  },
+  {
+   "seed": 12,
+   "item": "post",
+   "verdict": "pass",
+   "legacy_d256_verdict": "fail",
+   "kernel": 7.409097114940977e-06,
+   "xla_f32": 1.0241229088436832e-05,
+   "gate": "≤ XLA float32 且 < 2.4e-05"
+  },
+  {
+   "seed": 12,
+   "item": "layer_input",
+   "verdict": "pass",
+   "legacy_d256_verdict": "fail",
+   "kernel": 2.234469997507891,
+   "xla_f32": 3.7187197729059918,
+   "gate": "≤ XLA float32（舍成 bf16）同单位且 < 3 个 bf16 ulp"
+  },
+  {
+   "seed": 12,
+   "item": "dx",
+   "verdict": "pass",
+   "legacy_d256_verdict": "fail",
+   "kernel": 1.196991260397319,
+   "xla_f32": 1507.5613719336227,
+   "gate": "< 3 个 bf16 ulp，dtype bf16"
+  },
+  {
+   "seed": 12,
+   "item": "dalpha",
+   "verdict": "pass",
+   "legacy_d256_verdict": "pass",
+   "kernel": 2.0029011758277545e-06,
+   "xla_f32": 5.098119913758669e-06,
+   "gate": "相对误差 < 1e-05 且 ≤ 2×XLA + 1e-6（单测原阈值）"
+  },
+  {
+   "seed": 12,
+   "item": "dscale",
+   "verdict": "pass",
+   "legacy_d256_verdict": "pass",
+   "kernel": 3.85819518292792e-06,
+   "xla_f32": 6.3638003317957896e-06,
+   "gate": "相对误差 < 1e-05 且 ≤ 2×XLA + 1e-6（单测原阈值）"
+  },
+  {
+   "seed": 12,
+   "item": "dbeta",
+   "verdict": "pass",
+   "legacy_d256_verdict": "pass",
+   "kernel": 1.0701829745537755e-06,
+   "xla_f32": 2.2740967637333423e-06,
+   "gate": "相对误差 < 1e-05 且 ≤ 2×XLA + 1e-6（单测原阈值）"
+  },
+  {
+   "seed": 13,
+   "item": "post",
+   "verdict": "pass",
+   "legacy_d256_verdict": "fail",
+   "kernel": 3.309683679342257e-06,
+   "xla_f32": 8.434054739603347e-06,
+   "gate": "≤ XLA float32 且 < 2.4e-05"
+  },
+  {
+   "seed": 13,
+   "item": "layer_input",
+   "verdict": "pass",
+   "legacy_d256_verdict": "fail",
+   "kernel": 1.7234416607336012,
+   "xla_f32": 4.800360687719236,
+   "gate": "≤ XLA float32（舍成 bf16）同单位且 < 3 个 bf16 ulp"
+  },
+  {
+   "seed": 13,
+   "item": "dx",
+   "verdict": "pass",
+   "legacy_d256_verdict": "fail",
+   "kernel": 1.2732582312934324,
+   "xla_f32": 783.0195826919605,
+   "gate": "< 3 个 bf16 ulp，dtype bf16"
+  },
+  {
+   "seed": 13,
+   "item": "dalpha",
+   "verdict": "pass",
+   "legacy_d256_verdict": "pass",
+   "kernel": 1.3602942921275667e-06,
+   "xla_f32": 2.634391881616363e-06,
+   "gate": "相对误差 < 1e-05 且 ≤ 2×XLA + 1e-6（单测原阈值）"
+  },
+  {
+   "seed": 13,
+   "item": "dscale",
+   "verdict": "pass",
+   "legacy_d256_verdict": "pass",
+   "kernel": 2.9602972313509544e-07,
+   "xla_f32": 1.25414789691439e-06,
+   "gate": "相对误差 < 1e-05 且 ≤ 2×XLA + 1e-6（单测原阈值）"
+  },
+  {
+   "seed": 13,
+   "item": "dbeta",
+   "verdict": "pass",
+   "legacy_d256_verdict": "pass",
+   "kernel": 9.268175649820825e-07,
+   "xla_f32": 8.93430163420488e-07,
+   "gate": "相对误差 < 1e-05 且 ≤ 2×XLA + 1e-6（单测原阈值）"
+  }
+ ],
+ "verdict": "pass"
+}

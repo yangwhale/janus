@@ -1,0 +1,72 @@
+{
+  "current": {
+    "groups": {
+      "24 步运行（第 1 节、第 3 节第 2 步）": {
+        "runs": 92,
+        "run_steps": 2208,
+        "divergences": 2
+      },
+      "300 步指纹长跑（第 3 节第 3 步）": {
+        "runs": 8,
+        "run_steps": 2210,
+        "divergences": 1
+      },
+      "现行对照长跑（第 7 节）": {
+        "runs": 22,
+        "run_steps": 5215,
+        "divergences": 0
+      },
+      "24 步同作业组（第 3 节第 8 步、第 5 节）": {
+        "runs": 16,
+        "run_steps": 378,
+        "divergences": 1
+      }
+    },
+    "early": {
+      "run_steps": 4418,
+      "divergences": 3,
+      "rate": 0.000679040289723857
+    },
+    "pooled": {
+      "run_steps": 10011,
+      "divergences": 4,
+      "rate": 0.000399560483468185
+    }
+  },
+  "fixed": {
+    "fence": {
+      "run_steps": 7148,
+      "divergences": 0,
+      "p_zero_by_luck": {
+        "early": 0.007785994832922201,
+        "pooled": 0.05746213488213783
+      },
+      "upper95": 0.0004190129552879007
+    },
+    "vec": {
+      "run_steps": 8670,
+      "divergences": 0,
+      "p_zero_by_luck": {
+        "early": 0.0027689722205206263,
+        "pooled": 0.03127670672204409
+      },
+      "upper95": 0.0003454688324899813
+    }
+  },
+  "thresholds": {
+    "steps_to_bound_early_rate": 4411,
+    "steps_to_bound_7e-4": 4279,
+    "t1": {
+      "run_steps": 300,
+      "p_detect_rate_1pct": 0.9509591059287142
+    },
+    "t2": {
+      "run_steps": 4400,
+      "p_detect": {
+        "early": 0.9496517866376342,
+        "pooled": 0.8276826506313016
+      },
+      "upper95_if_zero": 0.0006806165194166436
+    }
+  }
+}
