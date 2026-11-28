@@ -4,7 +4,7 @@
 
 同一份编译产物、同样的输入、同样的切片形状，复跑偶尔在某一步出现约 1e-7 的范数差，之后慢慢漂开。那一步的前向逐位相同，128 个 device 上本该相同的副本也彼此一致。查下来是自写的 SparseCore 内核里一处异步竞争：稀疏注意力（DSA）反向把 dKV 的部分行用「带加法的间接 DMA」（下文叫 add-DMA）散射回累加器，内核只等这些 DMA **读完源**，不等它们**写完目的地**，就接着发下一块对同一批 key 的加法、或者把累加器拷回 HBM。绝大多数时候写入来得及落地；偶尔来不及，同一个 key 的两笔加法先后颠倒，f32 舍入就不同。
 
-> **状态：机理已查明，修法已合入（2026-11-27）。** 修法是开关 `dsa_scatter_fence=true`：每个查询块的 add-DMA 排空后，再发一次 4 KiB 的本地拷贝并等它**写完**，借 SparseCore 的写等待把之前所有的流一起围住。代价每步约 +3–6 ms（≤0.1%）。代码在 `maxtext` 的 DSA 内核开发分支，提交 `886841163`、`c58c4b8ea`，默认关；DSA 的推荐配置已经打开它。长跑统计已补齐，见[第 7 节](#7-长跑统计)。
+> **状态：机理已查明，修法已合入（2026-11-27）。** 修法是开关 `dsa_scatter_fence=true`：每个查询块的 add-DMA 排空后，再发一次 4 KiB 的本地拷贝并等它**写完**，借 SparseCore 的写等待把之前所有的流一起围住。代价每步约 +3–6 ms（≤0.1%）。代码公开在 [yangwhale/maxtext](https://github.com/yangwhale/maxtext) 的 [`hunyuan4-dsa`](https://github.com/yangwhale/maxtext/tree/hunyuan4-dsa) 分支（开发提交 `886841163`、`c58c4b8ea`，见[关于公开版](../../../docs/public-edition.md)），开发提交里开关默认关（公开分支的默认值取推荐配置，已打开）；DSA 的推荐配置已经打开它。长跑统计已补齐，见[第 7 节](#7-长跑统计)。
 
 数字的出处：上卡运行（单卡微基准、整模型 24 步与 300 步指纹长跑），运行条件写在各节里；发生率和「0 次分叉是不是运气」的算术由 [`analysis/scatter_race_stats.py`](../analysis/scatter_race_stats.py) 从各节的计数算出，结果在 [`results/case19-scatter-race-stats.json`](../results/case19-scatter-race-stats.json)：
 
@@ -193,7 +193,7 @@ def wfence(nch):
 | 项 | 值 |
 |---|---|
 | 开关 | `dsa_scatter_fence`，默认 `false`；要求 `dsa_scatter_inplace=true`（配置校验会报错）。关的时候内核和原来一样，不多申请缓冲 |
-| 代码 | `maxtext` DSA 内核开发分支：`886841163`（原地核）、`c58c4b8ea`（det、multi 核）。`src/maxtext/kernels/dsa/sparse_mla_sc.py` 的 `FENCE_SCATTER`、`sc_scatter_add_det_inplace` 里的 `wfence` |
+| 代码 | 公开分支 [`hunyuan4-dsa`](https://github.com/yangwhale/maxtext/tree/hunyuan4-dsa)；开发提交 `886841163`（原地核）、`c58c4b8ea`（det、multi 核）。`src/maxtext/kernels/dsa/sparse_mla_sc.py` 的 `FENCE_SCATTER`、`sc_scatter_add_det_inplace` 里的 `wfence` |
 | 数值 | 不改算术，加法和加法顺序都和「时序碰巧对」时一样。单卡：fence 对主机精确参照 8 次全逐位、对 vec 逐位；一整层前反向，fence 对现行程序的 o / dq / dc / dk_pe / dsink 逐位。整模型：fence、vec、现行 24 步两两逐位（第 3 节第 8 步） |
 | 推荐配置 | 已经打开 `dsa_scatter_fence=true` |
 
@@ -264,7 +264,7 @@ det 核没有开 fence 时，块间顺序和收尾拷回同样只靠时序；它
 
 ### 谁会中招
 
-- 用了 `maxtext` DSA 内核开发分支的 SparseCore 散射（`dsa_attention_impl='kernel'`），在训练（只有反向散射），没开 `dsa_scatter_fence` 也没开 `dsa_scatter_vec`。
+- 用了 `maxtext` DSA 内核（公开分支 `hunyuan4-dsa`）的 SparseCore 散射（`dsa_attention_impl='kernel'`），在训练（只有反向散射），没开 `dsa_scatter_fence` 也没开 `dsa_scatter_vec`。
 - 后果是同一份程序复跑不逐位：逐位回归会误报、跨运行的对比会混进这份噪声。块间颠倒的量级在 f32 舍入级；如果是收尾丢写（第 4 节表的第二行），丢的是整笔加法，是真错。
 - 不开 DSA 稀疏注意力的配置不走这些核。
 
