@@ -1,0 +1,428 @@
+{
+  "_说明": "混元 4 案例 20 的上卡计数与离线配对数，按排查记录抄录。程序：混元 4 的一个内部配置，带 DSA，256K（上下文并行 16 × FSDP 8），tpu7x-128，jax 0.12.1，libtpu 0.0.53.1，moe_exp_on_fsdp=true，abort 检查全关，24 步。配对数口径见 pairs_definition。",
+  "pairs_definition": "离线最终程序的缓冲分配里，SparseCore 卸载集合通信的输出缓冲（在缓冲分配里由更早一条 AllocateBuffer custom-call 定义的值）和某片参数的 Newton–Schulz 更新链上的中间量字节重叠，并且输出缓冲在中间量死后 10 个调度时刻以内才开始活（对端提前写入的窗口）。两个数分别是 MTP 层 wi_1 和第 33 层（dsa_layers_33）wo 两条链上的对数。",
+  "first_bad_state_runs": {
+    "_说明": "状态指纹（另起程序在每步之后读训练状态，训练程序不变）。同一份产物 5 次运行，第一次和多数不同的步（该步更新之后的状态），以及 loss 第一次 NaN 的步；null 表示 24 步内没有。",
+    "runs": [
+      {
+        "run": "运行 1",
+        "first_state_divergence_step": 0,
+        "first_nan_loss_step": 1
+      },
+      {
+        "run": "运行 2",
+        "first_state_divergence_step": 1,
+        "first_nan_loss_step": null
+      },
+      {
+        "run": "运行 3",
+        "first_state_divergence_step": 6,
+        "first_nan_loss_step": 7
+      },
+      {
+        "run": "运行 4",
+        "first_state_divergence_step": 9,
+        "first_nan_loss_step": 15
+      },
+      {
+        "run": "运行 5",
+        "first_state_divergence_step": 9,
+        "first_nan_loss_step": 10
+      }
+    ]
+  },
+  "first_bad_leaf_runs": {
+    "_说明": "逐列指纹（每步每叶每 device 的位和打进日志，训练程序不变），同一份产物 8 次运行，和多数比第一次分叉的步与那一步唯一不同的叶；Muon 动量在那一步都没变。",
+    "runs": [
+      {
+        "run": "运行 a",
+        "step": 0,
+        "leaf": "mtp_layer_1 / MoeBlock_0 / wi_1"
+      },
+      {
+        "run": "运行 b",
+        "step": 0,
+        "leaf": "dsa_layers_33 / MoeBlock_0 / wo"
+      },
+      {
+        "run": "运行 c",
+        "step": 1,
+        "leaf": "dsa_layers_33 / MoeBlock_0 / wo"
+      },
+      {
+        "run": "运行 d",
+        "step": 1,
+        "leaf": "dsa_layers_33 / MoeBlock_0 / wo"
+      },
+      {
+        "run": "运行 e",
+        "step": 4,
+        "leaf": "dsa_layers_33 / MoeBlock_0 / wo"
+      },
+      {
+        "run": "运行 f",
+        "step": 5,
+        "leaf": "mtp_layer_1 / MoeBlock_0 / wi_1"
+      },
+      {
+        "run": "运行 g",
+        "step": null,
+        "leaf": null
+      },
+      {
+        "run": "运行 h",
+        "step": null,
+        "leaf": null
+      }
+    ]
+  },
+  "variants": [
+    {
+      "key": "x0",
+      "label": "对照（mef 原样）",
+      "pairs": [
+        4,
+        4
+      ],
+      "runs": "2 + 1",
+      "outcome": "bad",
+      "detail": "同产物 2 次：第 8 步、第 4 步 NaN；另一份只差源码行号、HLO 相同的产物 1 次：第 10 步参数 NaN",
+      "step_time_s": 5.817
+    },
+    {
+      "key": "k3",
+      "label": "只留不扫描专家的旧参数",
+      "pairs": [
+        4,
+        4
+      ],
+      "runs": "2",
+      "outcome": "diverge",
+      "detail": "2 次无 NaN，第 15 步起不逐位",
+      "step_time_s": 5.92
+    },
+    {
+      "key": "sl",
+      "label": "sliced prefetch 关",
+      "pairs": [
+        3,
+        8
+      ],
+      "runs": "2",
+      "outcome": "bad",
+      "detail": "第 4 / 1 步 NaN",
+      "step_time_s": null
+    },
+    {
+      "key": "once",
+      "label": "ViT 叠片整摞一次重排（once）",
+      "pairs": [
+        4,
+        5
+      ],
+      "runs": "3",
+      "outcome": "bad",
+      "detail": "第 1 / 1 / 5 步 NaN",
+      "step_time_s": 5.82
+    },
+    {
+      "key": "ag",
+      "label": "SC all-gather 卸载关",
+      "pairs": [
+        0,
+        0
+      ],
+      "runs": "2",
+      "outcome": "ok_bitwise",
+      "detail": "2 次无 NaN，24 步互相逐位；慢约 20%",
+      "step_time_s": 7.01
+    },
+    {
+      "key": "vt",
+      "label": "muon_ns_stack_leaves 关",
+      "pairs": [
+        0,
+        0
+      ],
+      "runs": "3",
+      "outcome": "ok_bitwise",
+      "detail": "3 次无 NaN，互相逐位",
+      "step_time_s": 5.95
+    },
+    {
+      "key": "oa",
+      "label": "本地专家 NS 排到屏障后",
+      "pairs": [
+        0,
+        0
+      ],
+      "runs": "2",
+      "outcome": "ok",
+      "detail": "2 次无 NaN",
+      "step_time_s": null
+    },
+    {
+      "key": "ob",
+      "label": "本地专家 NS 排到屏障前",
+      "pairs": [
+        0,
+        0
+      ],
+      "runs": "1",
+      "outcome": "ok",
+      "detail": "1 次无 NaN",
+      "step_time_s": null
+    },
+    {
+      "key": "m24",
+      "label": "诊断版（全叶统计）",
+      "pairs": [
+        0,
+        0
+      ],
+      "runs": "1",
+      "outcome": "ok",
+      "detail": "24 步无 NaN",
+      "step_time_s": null
+    },
+    {
+      "key": "cur",
+      "label": "不开 mef（现行）",
+      "pairs": [
+        0,
+        0
+      ],
+      "runs": "多次",
+      "outcome": "ok_bitwise",
+      "detail": "从未 NaN，复跑一向逐位",
+      "step_time_s": null
+    },
+    {
+      "key": "pl",
+      "label": "muon_ns_param_layout 关（例外）",
+      "pairs": [
+        0,
+        0
+      ],
+      "runs": "2",
+      "outcome": "bad",
+      "detail": "2 次都第 1 步 NaN：配对数 0 却坏，未解释",
+      "step_time_s": null
+    },
+    {
+      "key": "xu",
+      "label": "旧参数整体留到更新后（例外）",
+      "pairs": [
+        3,
+        2
+      ],
+      "runs": "2",
+      "outcome": "ok_bitwise",
+      "detail": "24 步无 NaN、复跑逐位：有配对却不坏，未解释",
+      "step_time_s": null
+    }
+  ],
+  "narrowing": {
+    "_说明": "第 13 节：哪些不是必要条件（同一产物系列，各 2–4 次，逐列指纹）。",
+    "rows": [
+      [
+        "每条 HLO 后加硬件栅栏（--xla_tpu_debug_add_sfence_after_hlo=true）",
+        "3/3 逐位"
+      ],
+      [
+        "SparseCore 集合通信强制全局屏障",
+        "3/3 NaN"
+      ],
+      [
+        "iHC Pallas 核关",
+        "3/3 NaN"
+      ],
+      [
+        "DSA 自写核逐个关（5 格）",
+        "全部 NaN"
+      ],
+      [
+        "稠密注意力 + mef（没有 DSA 核）",
+        "4 次无 NaN 但不逐位"
+      ],
+      [
+        "稠密 + mef + MoE 走 XLA 原生 ragged_dot（没有 gmm / tgmm）",
+        "3 次互不相同"
+      ],
+      [
+        "稠密 + mef + SparseCore all-gather 卸载关",
+        "3/3 逐位"
+      ],
+      [
+        "读转置开关显式关",
+        "3 次 NaN / 分叉"
+      ],
+      [
+        "gmm 越界检查开",
+        "没报越界，仍分叉"
+      ],
+      [
+        "不开 mef（带 / 不带读转置开关）",
+        "10/10、4/4 逐位"
+      ]
+    ]
+  },
+  "bisection": {
+    "_说明": "第 14 节：同一份 x0 产物，只用 --xla_tpu_hlo_isolation_filter 给名字匹配的指令前后各加一道栅栏；基准：不加 13 次里 11 次 24 步内分叉，全加 3/3 逐位。",
+    "rows": [
+      [
+        1,
+        "全部 SparseCore all-gather 的放行点（update）",
+        3,
+        "NaN 第 5 / 2 步，1 次第 4 步分叉"
+      ],
+      [
+        1,
+        "全部 SparseCore 集合通信的放行点",
+        3,
+        "NaN 第 11 / 1 步，1 次第 6 步分叉"
+      ],
+      [
+        1,
+        "全部 SparseCore all-gather 的 done",
+        2,
+        "NaN 第 5 / 6 步"
+      ],
+      [
+        2,
+        "两条 NS 链回溯到的 36 条指令",
+        2,
+        "1 次逐位，1 次第 9 步分叉"
+      ],
+      [
+        2,
+        "全部 fusion",
+        2,
+        "2/2 逐位"
+      ],
+      [
+        2,
+        "全部 copy 类",
+        2,
+        "1 次第 16 步分叉"
+      ],
+      [
+        2,
+        "全部 *start*",
+        1,
+        "第 16 步 NaN"
+      ],
+      [
+        3,
+        "调度位置 ≥29500 的 1175 条 fusion（优化器尾段）",
+        2,
+        "2/2 逐位"
+      ],
+      [
+        3,
+        "其余三段（前向 / 反向 / while 体内）各自",
+        1,
+        "各自 NaN"
+      ],
+      [
+        4,
+        "29500–31462 的 588 条",
+        2,
+        "2/2 逐位"
+      ],
+      [
+        5,
+        "29500–30720 的 294 条",
+        2,
+        "2/2 逐位"
+      ],
+      [
+        6,
+        "30142–30720 的 147 条",
+        1,
+        "不坏"
+      ],
+      [
+        7,
+        "30452–30720 的 74 条（不扫描层六片专家的 NS 链）",
+        1,
+        "不坏"
+      ],
+      [
+        8,
+        "再对半的两段 37 条各自",
+        3,
+        "各自都会坏"
+      ],
+      [
+        "家族",
+        "convolution_convert_fusion（NS 矩阵乘）",
+        2,
+        "NaN / 不坏"
+      ],
+      [
+        "家族",
+        "multiply_reduce_fusion（参数更新与范数）",
+        2,
+        "NaN 第 2 / 1 步"
+      ],
+      [
+        "家族",
+        "fusion.N（含写 S(4) 的生产者）",
+        2,
+        "2/2 逐位"
+      ],
+      [
+        "家族",
+        "读范数的小标量 fusion",
+        2,
+        "2/2 逐位"
+      ],
+      [
+        "内存空间",
+        "输出在 S(4)=SMEM 的 65 条 fusion",
+        2,
+        "2/2 逐位"
+      ],
+      [
+        "内存空间",
+        "除输出在 S(1)/S(4) 的 1415 条之外的所有 fusion",
+        1,
+        "第 11 步 NaN"
+      ]
+    ]
+  },
+  "fix": {
+    "_说明": "第 16 节：--xla_tpu_impure_disable_force_scalars_to_smem=true。256K，24 步，同一次作业接纳，第 12–21 步中位步时（s）。",
+    "step_time_s": {
+      "不开 mef，开关关": 6.197,
+      "不开 mef，开关开": 6.195,
+      "不开 mef + 读转置，开关开": 6.127,
+      "mef，开关开": 5.951,
+      "mef + 读转置，开关开": 5.915
+    },
+    "gate": {
+      "x0（mef，开关关）": {
+        "hlo": 65,
+        "ba": 84
+      },
+      "d3（mef，开关开）": {
+        "hlo": 0,
+        "ba": 0
+      },
+      "现行（不开 mef，开关关）": {
+        "hlo": 71,
+        "ba": 90
+      }
+    },
+    "T1": "mef + 读转置 + 开关开，100 步 3/3 逐位（3 个不同作业）",
+    "dtr_single": "不开 mef + 读转置 + 开关开，24 步 11/11 逐位",
+    "memory_GiB": {
+      "不开 mef，开关关 / 开": [
+        84.47,
+        84.47
+      ],
+      "mef + 读转置，开关开": 84.58
+    }
+  }
+}

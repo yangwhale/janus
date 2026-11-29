@@ -33,7 +33,8 @@ FMT_PATHS ?= janus/__init__.py janus/__main__.py janus/cli.py janus/demo.py janu
              models/hunyuan4/alignments/04-tpu-self/hlo_screen.py models/hunyuan4/frameworks/maxtext/aot_hlo.py tests/models/hunyuan4/test_hlo_screen.py models/hunyuan4/analysis/refresh_program_fingerprint.py \
              models/hunyuan4/alignments/04-tpu-self/hlo_screen_libtpu.py models/hunyuan4/analysis/llo_bf16_alu.py models/hunyuan4/analysis/qkclip_accum_compare.py models/hunyuan4/analysis/prodrecipe_settings_check.py models/hunyuan4/analysis/gpu_meta_versions_check.py models/hunyuan4/analysis/step1_metrics_vs_ref.py models/hunyuan4/analysis/max_logit_summary.py models/hunyuan4/analysis/exec_spread_drop_items.py models/hunyuan4/analysis/meta_settings_diff.py models/hunyuan4/analysis/prodrecipe_ruler_compare.py models/hunyuan4/analysis/hc_head_dgrad_fusion.py models/hunyuan4/analysis/jit_miscompile_offline_scan.py models/hunyuan4/analysis/tpu_self_step1_rejudge_n6.py \
              models/hunyuan4/analysis/ihc_d6144_numerics.py tests/models/hunyuan4/test_ihc_d6144_numerics.py \
-             models/hunyuan4/analysis/scatter_race_stats.py tests/models/hunyuan4/test_scatter_race_stats.py
+             models/hunyuan4/analysis/scatter_race_stats.py tests/models/hunyuan4/test_scatter_race_stats.py \
+             models/hunyuan4/analysis/plot_case20_figures.py models/hunyuan4/analysis/smem_handoff_gate.py models/hunyuan4/analysis/smem_handoff_repro.py tests/models/hunyuan4/test_smem_handoff_gate.py
 
 .PHONY: help install dev test test-fast lint fmt docs-check check dist dashboard dashboard-check clean
 
