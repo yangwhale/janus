@@ -4,6 +4,7 @@
 """
 
 import ast
+import os
 import re
 import subprocess
 
@@ -15,7 +16,6 @@ INTERNAL = [
     re.compile(r"(?<![\w.-])" + "go" + r"/[A-Za-z0-9_-]"),  # 内部短链
     re.compile("google" + "plex", re.I),
     re.compile(r"\b" + "corp" + r"\.google\b", re.I),
-    re.compile(r"\b" + "cc" + r"\.higcp\.com\b", re.I),
 ]
 # 集群特有的提交设置（队列、预留、归属注解、我们自己的集群与节点池名）只放在仓库外的站点配置里（JANUS_SITE_PROFILE）
 SITE_SPECIFIC = [
@@ -24,12 +24,15 @@ SITE_SPECIFIC = [
     re.compile("reservation" + "-name"),
     re.compile("shared" + r"-v(5p|7x)\b"),
     re.compile("shared" + "-capacity"),
-    re.compile("boda" + "borg"),
-    re.compile("launch" + "pad", re.I),
-    re.compile("janus" + r"-v5p-8"),
     re.compile(r"/tmp/" + r"kc-"),
     re.compile("共享" + r"(集群|容量| ?v5p| ?v7x)"),
 ]
+# 具体的内部域名、集群 / 项目 / 节点池名、组织名不写进公开仓库（写了就等于公开了它们）。
+# 需要拦的话放在仓库外的文件里，一行一个正则，用 JANUS_HYGIENE_EXTRA 指过来，并入 SITE_SPECIFIC。
+_extra = os.environ.get("JANUS_HYGIENE_EXTRA", "")
+if _extra and os.path.isfile(_extra):
+    with open(_extra, encoding="utf-8") as _f:
+        SITE_SPECIFIC += [re.compile(_l.strip()) for _l in _f if _l.strip() and not _l.lstrip().startswith("#")]
 # 文档不写个人标识与内部过程用语：谁拍的板写「项目负责人」或直接写规则；不提 AI 助手；不用 issue 的内部简写。
 # AGENTS.md 本来就是写给 AI 助手的，LICENSE / NOTICE 的版权行写版权人姓名，都不查。
 PROCESS = [
@@ -40,15 +43,11 @@ PROCESS = [
 PROCESS_SKIP = {"AGENTS.md", "LICENSE", "NOTICE"}  # 许可证的版权行写版权人姓名
 # 公开版不引用没公开的仓库、它们的 issue / PR 号与评论链接，也不写协作关系（见 docs/public-edition.md）。
 PRIVATE_REFS = [
-    re.compile("tomur" + "top", re.I),
-    re.compile("project" + "-management"),
     re.compile(r"(?<![\w/.-])(?:maxtext|janus)" + r"\s?#\d"),
     re.compile(r"\bMT" + r"#\d"),
     re.compile("issue" + "comment"),
     re.compile("@" + r"google\.com"),
     re.compile("客" + "户(?!端)"),
-    re.compile("腾" + "讯"),
-    re.compile("蚂" + "蚁"),
     re.compile("原" + "话"),
 ]
 # 本机绝对路径会带出用户名（结果文件里的目录路径等），一律写成仓库相对路径（janus.catalog.display_path）
@@ -131,7 +130,7 @@ def test_patterns_catch_examples():
     assert not any(p.search("algo/foo、cargo/x") for p in INTERNAL)
     assert all(any(p.search(x) for p in PROCESS) for x in ("Chr" + "is 定", "根因调查 a" + "gent", "P" + "M#61"))
     assert not any(p.search(x) for p in PROCESS for x in ("见 AGENTS.md", "Christmas", "pm-check"))
-    for x in ("tomur" + "top/maxtext", "见 maxtext" + "#108", "janus" + "#343", "客" + "户决定"):
+    for x in ("见 maxtext" + "#108", "janus" + "#343", "客" + "户决定"):
         assert any(p.search(x) for p in PRIVATE_REFS), x
     for x in ("分布式客" + "户端", "AI-Hypercomputer/maxtext#4625", "tencent/Hy3", "台账 #20"):
         assert not any(p.search(x) for p in PRIVATE_REFS), x
